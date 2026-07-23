@@ -1,4 +1,4 @@
-# Overlapping Community Detection — Streamlit App
+# Overlapping Community Detection Streamlit App
 
 Aplikasi interaktif untuk deteksi overlapping community pada graf jaringan,
 dikembangkan berdasarkan metode Common-Neighbor Based Overlapping Community
