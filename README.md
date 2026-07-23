@@ -36,6 +36,39 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Struktur Proyek
+
+```
+ocd-streamlit-app/
+├── app.py                    # UI Streamlit (sidebar, main panel, wiring)
+├── ocd/                       # Package inti — semua logika algoritma
+│   ├── __init__.py             # Public API package
+│   ├── similarity.py           # Salton, Jaccard, 2-hop neighbor, clustering coeff, CN score
+│   ├── algorithm.py             # Stage 1-5 + pipeline Proposed/Original Method
+│   ├── evaluation.py            # 5 metrik: Modularity, Overlapping Modularity (EQ), Coverage, NMI, F1
+│   ├── comparison.py            # CPM, Ego Networks, DEMON, SLPA, ANGEL
+│   ├── datasets.py              # Loader dataset built-in + custom edge list
+│   └── visualization.py         # plot_communities (pie-wedge node, convex hull region)
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+Package `ocd/` dapat diimpor dan dipakai secara independen dari Streamlit,
+misalnya untuk grid search atau eksperimen batch:
+
+```python
+from ocd import detect_overlapping_communities, load_karate_club, evaluate
+
+G, ground_truth = load_karate_club()
+node_memberships, final_comms = detect_overlapping_communities(
+    G, merge_threshold=0.25, refine_threshold=0.3,
+    scc_threshold=0.3, cn_ratio_threshold=0.2
+)
+metrics = evaluate(G, final_comms, node_memberships, ground_truth=ground_truth)
+print(metrics)
+```
+
 ## Catatan
 
 - **OSLOM** dan **DSCN** (baseline *state-of-the-art* pada paper asal) tidak
