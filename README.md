@@ -83,6 +83,4 @@ print(metrics)
 
 ## Referensi
 
-Khawaja, F. R., Zhang, Z., & Ullah, A. (2025). Common-neighbor based
-overlapping community detection in complex networks. *Social Network
-Analysis and Mining*, 15(61). https://doi.org/10.1007/s13278-025-01480-5
+- (publish soon)
